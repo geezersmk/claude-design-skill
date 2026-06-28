@@ -6,11 +6,19 @@
 
 VERSION=$(date +"%Y.%-m.%-d.%H%M")
 
+# Portable in-place sed: BSD/macOS requires `-i ''`, GNU/Linux requires `-i`
+# with no argument. Detect once and reuse.
+if sed --version >/dev/null 2>&1; then
+  sed_inplace() { sed -i "$@"; }   # GNU sed
+else
+  sed_inplace() { sed -i '' "$@"; } # BSD/macOS sed
+fi
+
 # Update plugin.json
-sed -i '' "s/\"version\": \".*\"/\"version\": \"$VERSION\"/" .claude-plugin/plugin.json
+sed_inplace "s/\"version\": \".*\"/\"version\": \"$VERSION\"/" .claude-plugin/plugin.json
 
 # Update marketplace.json
-sed -i '' "s/\"version\": \".*\"/\"version\": \"$VERSION\"/" .claude-plugin/marketplace.json
+sed_inplace "s/\"version\": \".*\"/\"version\": \"$VERSION\"/" .claude-plugin/marketplace.json
 
 # Stage the updated files
 git add .claude-plugin/plugin.json .claude-plugin/marketplace.json
