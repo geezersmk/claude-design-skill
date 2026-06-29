@@ -1,0 +1,10 @@
+{
+  "name": "interface-design",
+  "private": true,
+  "description": "Validation checks for the interface-design Claude Code plugin",
+  "scripts": {
+    "test": "node scripts/validate.mjs",
+    "validate": "node scripts/validate.mjs"
+  },
+  "license": "MIT"
+}

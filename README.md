@@ -368,6 +368,19 @@ Your system.md files (if any) continue to work. Rename `.ds-engineer/` to `.inte
 
 ---
 
+## Development
+
+Validation checks run against the plugin manifests, command/skill frontmatter,
+and internal references:
+
+```bash
+npm test   # or: node scripts/validate.mjs
+```
+
+These run automatically on every push and pull request via GitHub Actions.
+
+---
+
 ## License
 
 MIT — See [LICENSE](LICENSE)
